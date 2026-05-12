@@ -1,28 +1,17 @@
 import multiprocessing
 import os
 import time
-import torch
+
 import numpy as np
-import matplotlib.pyplot as plt
-import pandas as pd
-
-from py3nvml.py3nvml import nvmlDeviceGetPowerUsage,  \
-    nvmlDeviceGetCount,  \
-    nvmlDeviceGetHandleByIndex, \
-    nvmlInit, \
-    nvmlShutdown
-
 from py3nvml.py3nvml import (
-    nvmlDeviceGetPowerUsage,
     nvmlDeviceGetCount,
     nvmlDeviceGetHandleByIndex,
     nvmlDeviceGetMemoryInfo,
+    nvmlDeviceGetPowerUsage,
     nvmlDeviceGetUtilizationRates,
     nvmlInit,
-    nvmlShutdown
+    nvmlShutdown,
 )
-import multiprocessing
-import time
 
 class gpuPowerProbe(object):
     def __init__(self, interval, gpu_id=-1):
@@ -134,7 +123,6 @@ class gpuPowerProbe(object):
         self.alive.value = 0
         self.process.join()
 
-import numpy as np
 
 class Profiler:
     def __init__(self, interval=0.5, gpus=1, active_gpus=1, watched_devices = None):

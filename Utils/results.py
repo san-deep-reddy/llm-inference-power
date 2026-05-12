@@ -10,7 +10,7 @@ def get_stats(array):
 
 def get_metrics_from_profiler(profiler, verbose=True):
     
-    active_power, total_power, active_mem_used, total_mem_used, active_gpu_util, total_gpu_util, active_energy, total_energy = profiler.calculate_metrics()
+    active_power, total_power, active_mem_used, total_mem_used, active_gpu_util, total_gpu_util, active_energy, total_energy = profiler.calculate_metrics(verbose=verbose)
 
     active_power_avg,    active_power_peak,    active_power_p50,    active_power_p95    = get_stats(active_power)
     total_power_avg,     total_power_peak,     total_power_p50,     total_power_p95     = get_stats(total_power)
@@ -223,9 +223,9 @@ def get_latency_data(results, verbose=True):
 
 def metrics(results, gpu_profiler, verbose=True):
     # Get all GPU profiler metrics
-    gpu_profile = get_metrics_from_profiler(gpu_profiler)
+    gpu_profile = get_metrics_from_profiler(gpu_profiler, verbose=verbose)
 
-    latency_data, token_stats = get_latency_data(results)
+    latency_data, token_stats = get_latency_data(results, verbose=verbose)
 
     # Compute energy efficiency per token (human‐readable)
     sum_in_tokens = token_stats["In Tokens Total"][0]

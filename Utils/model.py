@@ -4,7 +4,7 @@ from vllm import LLM
 from transformers import AutoConfig
 import ray
 
-# Constent model loading between runs
+# Consistent model loading between runs
 
 def cap_max_model_len(model_name, value):
     try:

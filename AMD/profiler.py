@@ -139,7 +139,7 @@ class Profiler:
             stats = power_profile.stop()
             # stats is a dict with keys:
             #   'power'           -> array of power samples (µW)
-            #   'time_intervals'  -> array of elapsed‐time between samples (s)
+            #   'time_intervals'  -> array of elapsed”time between samples (s)
             #   'mem_used_mib'    -> array of total memory used (MiB)
             #   'gpu_util_pct'    -> array of average GPU utilization (%)
 
@@ -160,7 +160,7 @@ class Profiler:
         print("print min len",min_sample_num)
 
         for gpu_id in range(self.gpus):
-            print("lenght of samplings: ", len(self.inference_powers[gpu_id]))
+            print("length of samplings: ", len(self.inference_powers[gpu_id]))
             assert len(self.inference_powers[gpu_id]) == len(self.inference_powers_time[gpu_id])
             assert len(self.inference_powers[gpu_id]) == len(self.inference_mem_used[gpu_id])
             assert len(self.inference_powers[gpu_id]) == len(self.inference_gpu_utils[gpu_id])

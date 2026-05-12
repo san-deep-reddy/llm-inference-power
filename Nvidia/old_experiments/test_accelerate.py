@@ -50,12 +50,12 @@ if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 
 for batch_size in [1, 2, 4, 8, 16, 32, 64]:
-    for lenght in [128, 256, 512, 1024, 2048]:
+    for length in [128, 256, 512, 1024, 2048]:
 
-        print(f"Batch size: {batch_size}, Lenght: {lenght}, total_gpus: {total_gpus}, active_gpus: {active_gpus}")
+        print(f"Batch size: {batch_size}, Length: {length}, total_gpus: {total_gpus}, active_gpus: {active_gpus}")
 
-        input_len = lenght
-        out_len = lenght
+        input_len = length
+        out_len = length
 
         input_ids = torch.randint(low=0, high=tokenizer.vocab_size, size=(batch_size,input_len))
 

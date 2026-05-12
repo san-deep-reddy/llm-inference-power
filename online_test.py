@@ -285,7 +285,7 @@ async def run(
 def main():
     p = argparse.ArgumentParser(description="Concurrent Chat benchmarking with OpenAI-compatible API.")
     p.add_argument("--dataset", default="inputs_chat_format.txt", help="Path to dataset .txt (one list of {role,content} per line).")
-    p.add_argument("--lengths", default="out_lenghts.txt", help="Path to expected output lengths; one integer per line used as max_tokens.")
+    p.add_argument("--lengths", default="out_lengths.txt", help="Path to expected output lengths; one integer per line used as max_tokens.")
     p.add_argument("--model", required=True, help="Model name.")
     p.add_argument("--batch-size", type=int, default=1, help="Number of concurrent requests.")
     p.add_argument("--timeout", type=float, default=120.0, help="Per-request timeout seconds.")

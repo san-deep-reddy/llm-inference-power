@@ -48,7 +48,16 @@ From the repository root:
 uv sync
 ```
 
-For API benchmarking (uses dependencies declared in `pyproject.toml`):
+For vLLM-based sweeps and vendor profilers (installs a larger stack; versions may need tuning for your CUDA/ROCm):
+
+```bash
+uv sync --extra gpu
+uv run python synthetic_test.py
+```
+
+Set `LLM_INFER_PLATFORM` to `cuda` (default), `rocm`, or `xpu` to select the profiler implementation under `Nvidia/`, `AMD/`, or `Intel/`. For reproducible NVIDIA environments, `Nvidia/requirements/requirements.txt` remains a pinned reference.
+
+For API benchmarking (minimal `pyproject.toml` dependencies):
 
 ```bash
 uv run python online_test.py --help
@@ -85,7 +94,7 @@ Rough vendor-reported **tensor / compute** figures and **TDP** for context when 
 
 - `Results/Data_Analysis.ipynb` — exploratory analysis of inference/power data.
 - `Results/Dataset_test_analysis.ipynb` — dataset-focused test analysis.
-- CSV exports (for example `dataset_inference_results.csv`) are produced by experiment pipelines for offline plotting and tables.
+- CSV exports (for example `dataset_inference_results.csv`, `Results/synthetic_inference_results.csv`) are produced by experiment pipelines for offline plotting and tables.
 
 ---
 

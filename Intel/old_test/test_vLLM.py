@@ -1,5 +1,5 @@
 """
-This python scripts loads the model once and then performs thest for multiple batch sizes and sequence lenghts
+This Python script loads the model once and then performs tests for multiple batch sizes and sequence lengths.
 Recommended when a comprehensive test is being run, since model loading often takes more than inference.
 """
 
@@ -65,7 +65,7 @@ except:
     print(f"Unsupported Data Type: {args.dtype}")
     exit(1)
 
-# Modify the batch sizes and sequence lenght here if needed
+# Modify the batch sizes and sequence length here if needed
 
 for batch_size in [1, 2, 4, 8, 16, 32, 64]:
     for length in [128, 256, 512, 1024, 2048]:
@@ -74,8 +74,8 @@ for batch_size in [1, 2, 4, 8, 16, 32, 64]:
         out_len = length
 
         print("\n----------------Testing----------------\n")
-        print(f"In lenght : {input_len}")
-        print(f"Out lenght: {out_len}")
+        print(f"In length : {input_len}")
+        print(f"Out length: {out_len}")
         print(f"Batch size: {batch_size}")
 
         sequence = SamplingParams(

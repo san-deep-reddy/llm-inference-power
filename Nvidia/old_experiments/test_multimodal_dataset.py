@@ -50,7 +50,7 @@ def processed_dataset(ds):
                     temperature= 1.0,
                     top_p=1.0,
                     ignore_eos=True,
-                    max_tokens= int(out_len/4), # Heuristic to go from lenght in characters to tokens
+                    max_tokens= int(out_len/4), # Heuristic to go from length in characters to tokens
                 ))
         
     print(f"Loaded {len(inputs)} samples")
