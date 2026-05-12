@@ -1,0 +1,7 @@
+**/__pycache__
+Results/Single_Runs*
+Results/old
+
+Intel/build/
+*.so
+*.o
